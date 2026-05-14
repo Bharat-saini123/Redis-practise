@@ -1,0 +1,84 @@
+1️⃣ SET mykey "Hello"
+
+👉 Key banata hai aur value store karta hai
+
+mykey = "Hello"
+
+
+✔️ By default koi expiry nahi hoti
+
+2️⃣ GETEX mykey
+
+👉 Value read karta hai (GET jaise)
+
+Output:
+
+"Hello"
+
+⚠️ TTL mykey = -1
+
+Iska matlab:
+
+Key exist karti hai
+
+Lekin expiry set nahi hai
+
+3️⃣ TTL mykey
+
+👉 Batata hai kitne seconds baad key delete hogi
+
+TTL results:
+
+-1 → expiry nahi hai
+
+-2 → key exist hi nahi karti
+
+>0 → remaining seconds
+
+4️⃣ GETEX mykey EX 60
+
+👉 Sabse important command
+
+🔥 GETEX ka kaam:
+
+Value bhi return karta hai
+
+Aur saath hi expiry set / update karta hai
+
+Is command ka matlab:
+
+mykey ko read karo
+aur 60 seconds ki expiry laga do
+
+5️⃣ TTL mykey → (integer) 60
+
+👉 Confirm ho gaya ki:
+
+Key 60 sec baad automatically delete ho jayegi
+
+🧠 Simple words me use
+
+GETEX ka use tab hota hai jab:
+
+Aap data read bhi karna chahte ho
+
+Aur expiry bhi lagani ho / refresh karni ho
+
+Example use-cases:
+
+OTP read karte time expiry set karna
+
+Session data ko access ke baad auto-expire karna
+
+Cache ko refresh karna jab bhi use ho
+
+🔁 Comparison
+Command	Kaam
+GET	Sirf value deta hai
+EXPIRE mykey 60	Expiry set karta hai
+GETEX mykey EX 60	Value + expiry ek saath
+🧪 Real-world example
+OTP = 123456
+User ne OTP check kiya
+→ GETEX otp:mobile EX 60
+→ OTP read + 60 sec baad auto delete

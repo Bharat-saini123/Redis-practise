@@ -1,0 +1,11 @@
+user server k saath interect kerta hai then agar user ne apge per aate hi refersh ker diya 
+to ye hoga ki page sabhi query ko run krega and isme time bhi jayada lagta hai 
+user ko wiat bhi karna pad raha hai user ko utana hi wait karna pad raha hai
+
+is problem ko dur karne k liye redis ka use kerte hai cacahe k roop mai
+
+problems
+1) requery
+2) response time increase
+
+redis in memory usee kerti hai inmemory fast hoti hai
